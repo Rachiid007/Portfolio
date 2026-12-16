@@ -1,6 +1,6 @@
 # Rachid Services
 
-Site vitrine pour **Rachid** (Abderrachid BELLAALI) — plombier de confiance à Bruxelles.  
+Site vitrine pour **Rachid** (Rachid) — plombier de confiance à Bruxelles.  
 **https://rachid-services.be** · **+32 451 11 67 00** · **contact@rachid-services.be**
 
 ## Mise en ligne

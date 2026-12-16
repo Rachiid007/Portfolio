@@ -4,7 +4,7 @@
 export const site = {
   name: 'Rachid Services',
   firstName: 'Rachid',
-  legalName: 'Abderrachid BELLAALI',
+  legalName: 'Rachid',
 
   taglineFr: 'Votre plombier de confiance à Bruxelles',
   taglineNl: 'Uw betrouwbare loodgieter in Brussel',

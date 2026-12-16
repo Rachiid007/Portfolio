@@ -1,0 +1,123 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro'
+import { site } from '../../../data/site'
+import { getService, services, type ServiceSlug } from '../../../data/services'
+import ServiceCta from '../../../components/ServiceCta.astro'
+import { canonicalPath, pathFor } from '../../../i18n/ui'
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug } }))
+}
+
+const lang = 'nl'
+const { slug } = Astro.params as { slug: ServiceSlug }
+const service = getService(slug)
+
+if (!service) {
+  return Astro.redirect(`${import.meta.env.BASE_URL}nl/`)
+}
+
+const title = service.metaTitle[lang]
+const description = service.metaDescription[lang]
+const path = canonicalPath('nl', `services/${slug}`)
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: service.faq[lang].map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+}
+---
+
+<BaseLayout {lang} {title} {description} {path}>
+  <article class="section">
+    <div class="container">
+      <p class="breadcrumb">
+        <a href={pathFor(lang)}>Home</a> / {service.title[lang]}
+      </p>
+      <h1>{service.title[lang]} — {site.city} & België</h1>
+      <p class="section-lead">{service.short[lang]}</p>
+      <ServiceCta {lang} />
+
+      <h2>Wat ik doe</h2>
+      <p class="prestations-intro">
+        De meest gevraagde klussen in Brussel en België — gratis offerte na beschrijving of bezoek.
+      </p>
+      <ul class="prestations-list">
+        {service.bullets[lang].map((b) => <li>{b}</li>)}
+      </ul>
+
+      <h2>Andere diensten</h2>
+      <ul class="other-services">
+        {
+          services
+            .filter((s) => s.slug !== slug)
+            .map((s) => (
+              <li>
+                <a href={pathFor(lang, `services/${s.slug}`)}>{s.title[lang]}</a>
+              </li>
+            ))
+        }
+      </ul>
+
+      {
+        service.faq[lang].length > 0 && (
+          <>
+            <h2>Veelgestelde vragen</h2>
+            <div class="faq">
+              {service.faq[lang].map((item) => (
+                <details class="card">
+                  <summary>{item.q}</summary>
+                  <p>{item.a}</p>
+                </details>
+              ))}
+            </div>
+          </>
+        )
+      }
+    </div>
+  </article>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</BaseLayout>
+
+<style>
+  .breadcrumb {
+    color: var(--color-muted);
+  }
+
+  .faq details {
+    margin-bottom: 0.75rem;
+  }
+
+  .faq summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .prestations-intro {
+    color: var(--color-muted);
+    max-width: 62ch;
+    margin-bottom: 1rem;
+  }
+
+  .prestations-list {
+    columns: 1;
+    padding-left: 1.25rem;
+    line-height: 1.65;
+  }
+
+  @media (min-width: 768px) {
+    .prestations-list {
+      columns: 2;
+      column-gap: 2rem;
+    }
+  }
+
+  .prestations-list li {
+    break-inside: avoid;
+    margin-bottom: 0.4rem;
+  }
+</style>

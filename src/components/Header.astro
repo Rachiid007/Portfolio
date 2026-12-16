@@ -1,0 +1,206 @@
+---
+import { site } from '../data/site'
+import Logo from './Logo.astro'
+import { services } from '../data/services'
+import { pathFor, ui, switchLangPath } from '../i18n/ui'
+import type { Lang } from '../data/site'
+
+interface Props {
+  lang: Lang
+}
+
+const { lang } = Astro.props
+const base = pathFor(lang)
+const pathname = Astro.url.pathname
+
+const navLabel = { fr: 'Navigation principale', nl: 'Hoofdnavigatie', en: 'Main navigation' }[lang]
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href={base} aria-label={site.name}>
+      <Logo variant="header" />
+    </a>
+    <nav aria-label={navLabel}>
+      <ul class="nav-list">
+        <li><a href={base}>{ui.nav.home[lang]}</a></li>
+        <li class="has-sub">
+          <span>{ui.nav.services[lang]}</span>
+          <ul class="sub">
+            {
+              services.map((s) => (
+                <li>
+                  <a href={pathFor(lang, `services/${s.slug}`)}>{s.title[lang]}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </li>
+        <li><a href={pathFor(lang, 'zones')}>{ui.nav.zones[lang]}</a></li>
+        <li><a href={pathFor(lang, 'faq')}>{ui.nav.faq[lang]}</a></li>
+        <li><a class="nav-cta" href={pathFor(lang, 'contact')}>{ui.nav.contact[lang]}</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <div class="lang-switch" role="navigation" aria-label="Language">
+        {
+          site.languages.map((l) => (
+            <a
+              class:list={['lang-link', { active: l === lang }]}
+              href={switchLangPath(lang, l, pathname)}
+              hreflang={l}
+              lang={l}
+            >
+              {l.toUpperCase()}
+            </a>
+          ))
+        }
+      </div>
+      <a class="btn btn-primary header-phone" href={`tel:${site.phone}`}>
+        {site.phoneDisplay}
+      </a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.95);
+    border-bottom: 1px solid var(--color-border);
+    backdrop-filter: blur(8px);
+  }
+
+  .header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 0;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .nav-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+  }
+
+  .nav-list a {
+    text-decoration: none;
+    font-weight: 500;
+    color: var(--color-text);
+  }
+
+  .nav-cta {
+    color: var(--color-primary) !important;
+  }
+
+  .has-sub {
+    position: relative;
+  }
+
+  .has-sub > span {
+    font-weight: 500;
+    cursor: default;
+  }
+
+  .sub {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 12rem;
+    background: #fff;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    padding: 0.5rem;
+    box-shadow: var(--shadow);
+    list-style: none;
+    margin: 0.25rem 0 0;
+  }
+
+  .has-sub:hover .sub,
+  .has-sub:focus-within .sub {
+    display: block;
+  }
+
+  .sub a {
+    display: block;
+    padding: 0.35rem 0.5rem;
+    border-radius: 6px;
+  }
+
+  .sub a:hover {
+    background: var(--color-bg);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+
+  .lang-switch {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  .lang-link {
+    font-weight: 700;
+    text-decoration: none;
+    padding: 0.35rem 0.5rem;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    font-size: 0.8rem;
+    color: var(--color-muted);
+  }
+
+  .lang-link.active {
+    background: var(--color-navy);
+    border-color: var(--color-navy);
+    color: var(--color-gold);
+  }
+
+  .header-phone {
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 900px) {
+    .header-inner {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .nav-list {
+      justify-content: center;
+    }
+
+    .header-actions {
+      justify-content: center;
+    }
+
+    .has-sub .sub {
+      position: static;
+      display: block;
+      border: none;
+      box-shadow: none;
+      padding-left: 0.5rem;
+    }
+  }
+</style>

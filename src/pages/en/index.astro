@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import HomePage from '../../components/HomePage.astro'
+import { site } from '../../data/site'
+import { canonicalPath } from '../../i18n/ui'
+
+const lang = 'en'
+const title = `Rachid Services | Trusted plumber Brussels — ${site.phoneDisplay}`
+const description =
+  'Rachid, trusted plumber in Brussels. Electrical & handyman too. Free quote, 7-day emergency. Call +32 451 11 67 00.'
+const path = canonicalPath('en')
+---
+
+<BaseLayout {lang} {title} {description} {path}>
+  <HomePage lang={lang} />
+</BaseLayout>

@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { site } from '../data/site'
+import { canonicalPath, pathFor } from '../i18n/ui'
+
+const lang = site.defaultLang
+const title = `Page introuvable | ${site.name}`
+const description = 'Cette page n’existe pas. Retournez à l’accueil ou appelez Rachid.'
+const path = canonicalPath(lang)
+---
+
+<BaseLayout {lang} {title} {description} {path} noindex>
+  <section class="section">
+    <div class="container not-found">
+      <h1>404</h1>
+      <p>Page introuvable / Page not found</p>
+      <div class="actions">
+        <a class="btn btn-primary" href={pathFor('fr')}>Accueil (FR)</a>
+        <a class="btn btn-outline" href={pathFor('nl')}>Home (NL)</a>
+        <a class="btn btn-outline" href={pathFor('en')}>Home (EN)</a>
+      </div>
+      <p>
+        <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    text-align: center;
+    max-width: 32rem;
+    margin-inline: auto;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+    margin: 1.5rem 0;
+  }
+</style>

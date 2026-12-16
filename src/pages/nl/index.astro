@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import HomePage from '../../components/HomePage.astro'
+import { site } from '../../data/site'
+import { canonicalPath } from '../../i18n/ui'
+
+const lang = 'nl'
+const title = `Rachid Services | Loodgieter Brussel — ${site.phoneDisplay}`
+const description =
+  'Rachid, loodgieter Brussel: lekken, ontstoppen, sanitair. Elektriciteit & klusjes. Gratis offerte. Bel +32 451 11 67 00.'
+const path = canonicalPath('nl')
+---
+
+<BaseLayout {lang} {title} {description} {path}>
+  <HomePage lang={lang} />
+</BaseLayout>

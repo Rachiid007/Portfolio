@@ -1,0 +1,57 @@
+---
+import { site } from '../data/site'
+import { services } from '../data/services'
+import type { Lang } from '../data/site'
+
+interface Props {
+  lang: Lang
+}
+
+const { lang } = Astro.props
+
+const tagline =
+  lang === 'fr' ? site.taglineFr : lang === 'nl' ? site.taglineNl : site.taglineEn
+
+const areaServed = site.serviceAreas.map((a) => ({
+  '@type': 'AdministrativeArea',
+  name: lang === 'fr' ? a.nameFr : lang === 'nl' ? a.nameNl : a.nameEn,
+}))
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'HomeAndConstructionBusiness',
+  name: site.name,
+  alternateName: site.firstName,
+  founder: { '@type': 'Person', name: site.legalName, givenName: site.firstName },
+  description: tagline,
+  url: site.url,
+  image: new URL(site.logoPath, site.url).href,
+  logo: new URL(site.logoPath, site.url).href,
+  email: site.email,
+  telephone: site.phoneDisplay,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: site.city,
+    addressCountry: site.country,
+  },
+  areaServed: site.nationwide
+    ? [{ '@type': 'Country', name: 'Belgium' }, ...areaServed]
+    : areaServed,
+  knowsLanguage: ['fr', 'nl', 'en'],
+  priceRange: '€€',
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: lang === 'en' ? 'Services' : lang === 'nl' ? 'Diensten' : 'Services',
+    itemListElement: services.map((s) => ({
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Service',
+        name: s.title[lang],
+        description: s.short[lang],
+      },
+    })),
+  },
+}
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

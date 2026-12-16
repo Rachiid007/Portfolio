@@ -1,0 +1,72 @@
+---
+import { site } from '../data/site'
+import Logo from './Logo.astro'
+import { pathFor, ui } from '../i18n/ui'
+import type { Lang } from '../data/site'
+
+interface Props {
+  lang: Lang
+}
+
+const { lang } = Astro.props
+const year = new Date().getFullYear()
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <Logo variant="footer" />
+      <p class="footer-tagline">
+        {lang === 'fr' ? site.taglineFr : lang === 'nl' ? site.taglineNl : site.taglineEn}
+      </p>
+    </div>
+    <div>
+      <p>
+        <a href={`mailto:${site.email}`}>{site.email}</a><br />
+        <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a>
+      </p>
+    </div>
+    <div>
+      <a href={pathFor(lang, 'mentions-legales')}>{ui.footer.legal[lang]}</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <small>© {year} {site.legalName}. {ui.footer.rights[lang]}</small>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--color-text);
+    color: #e8f0ed;
+    margin-top: 3rem;
+    padding: 2.5rem 0 1.5rem;
+  }
+
+  .site-footer a {
+    color: #b8e0d4;
+  }
+
+  .footer-grid {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .footer-grid {
+      grid-template-columns: 2fr 1fr 1fr;
+    }
+  }
+
+  .footer-tagline {
+    margin: 0.75rem 0 0;
+    opacity: 0.9;
+  }
+
+  .footer-bottom {
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    opacity: 0.85;
+  }
+</style>

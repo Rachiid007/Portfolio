@@ -1,0 +1,73 @@
+---
+import { site } from '../data/site'
+import type { Lang } from '../data/site'
+
+interface Props {
+  lang: Lang
+}
+
+const { lang } = Astro.props
+const imgBase = import.meta.env.BASE_URL
+
+const caption =
+  lang === 'fr'
+    ? 'Aussi : électricité (RGIE) & jobbing'
+    : lang === 'nl'
+      ? 'Ook: elektriciteit (AREI) & klusjes'
+      : 'Also: electrical (RGIE) & handyman'
+---
+
+<aside class="hero-visual-card">
+  <figure class="flyer-frame">
+    <img
+      class="flyer"
+      src={`${imgBase}images/rachid-flyer.png`}
+      alt={`${site.firstName} — carte ${site.name}, plombier à ${site.city}`}
+      width="1122"
+      height="1402"
+      loading="eager"
+      decoding="async"
+    />
+  </figure>
+  <p class="caption">{caption}</p>
+</aside>
+
+<style>
+  .hero-visual-card {
+    max-width: 340px;
+    margin-inline: auto;
+  }
+
+  @media (min-width: 900px) {
+    .hero-visual-card {
+      max-width: 380px;
+      margin-inline: 0;
+      margin-left: auto;
+    }
+  }
+
+  .flyer-frame {
+    margin: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 3px solid var(--color-gold);
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
+    background: #fff;
+    line-height: 0;
+  }
+
+  .flyer {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .caption {
+    margin: 0.85rem 0 0;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.92);
+    text-align: center;
+    font-size: 0.9rem;
+  }
+</style>

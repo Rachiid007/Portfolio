@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro'
+import { site, areaName } from '../../../data/site'
+import { services } from '../../../data/services'
+import { canonicalPath, pathFor, ui } from '../../../i18n/ui'
+
+const lang = 'en'
+const title = `Service areas | ${site.firstName} — all Belgium`
+const description = `Rachid is based in Brussels and travels anywhere in Belgium for plumbing, electrical and handyman jobs.`
+const path = canonicalPath('en', 'zones')
+---
+
+<BaseLayout {lang} {title} {description} {path}>
+  <section class="section">
+    <div class="container">
+      <h1>{ui.home.zonesTitle[lang]}</h1>
+      <p class="section-lead">{ui.home.zonesLead[lang]}</p>
+      <div class="grid-3">
+        {
+          site.serviceAreas.map((z) => (
+            <a class="card zone-card" href={pathFor(lang, `zones/${z.slug}`)}>
+              <h2>{areaName(z.slug, lang)}</h2>
+              <p>Plumbing, electrical, handyman</p>
+            </a>
+          ))
+        }
+      </div>
+      <h2>Services</h2>
+      <ul>
+        {services.map((s) => <li><a href={pathFor(lang, `services/${s.slug}`)}>{s.title[lang]}</a></li>)}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .zone-card {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .zone-card h2 {
+    margin-top: 0;
+  }
+</style>

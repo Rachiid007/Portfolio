@@ -1,0 +1,18 @@
+---
+import { site } from '../data/site'
+
+const target = `${import.meta.env.BASE_URL}${site.defaultLang}/`.replace(/\/+/g, '/')
+---
+
+<!doctype html>
+<html lang="fr-BE">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+    <link rel="canonical" href={new URL(`/${site.defaultLang}/`, site.url).href} />
+    <title>Redirection…</title>
+  </head>
+  <body>
+    <p><a href={target}>Continuer vers le site</a></p>
+  </body>
+</html>

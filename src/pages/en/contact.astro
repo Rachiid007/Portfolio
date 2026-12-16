@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import ContactChannels from '../../components/ContactChannels.astro'
+import { site } from '../../data/site'
+import { canonicalPath, ui } from '../../i18n/ui'
+
+const lang = 'en'
+const title = `Call Rachid | ${site.phoneDisplay}`
+const description = `Contact Rachid: ${site.phoneDisplay}, ${site.email}, WhatsApp. Plumber Brussels & Belgium.`
+const path = canonicalPath('en', 'contact')
+---
+
+<BaseLayout {lang} {title} {description} {path}>
+  <section class="section">
+    <div class="container">
+      <h1>{ui.contact.title[lang]}</h1>
+      <p class="section-lead">{ui.contact.lead[lang]}</p>
+      <ContactChannels lang={lang} large />
+      <p class="center-cta">
+        <a class="btn btn-primary" href={`tel:${site.phone}`}>📞 {ui.hero.ctaCall[lang]}</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .center-cta {
+    margin-top: 2rem;
+    text-align: center;
+  }
+</style>

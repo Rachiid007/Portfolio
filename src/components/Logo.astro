@@ -1,0 +1,67 @@
+---
+import { site } from '../data/site'
+
+interface Props {
+  variant?: 'header' | 'hero' | 'footer' | 'inline'
+}
+
+const { variant = 'inline' } = Astro.props
+const src = `${import.meta.env.BASE_URL}${site.logoPath.replace(/^\//, '')}`
+
+const alt = `${site.name} — rachid-services.be`
+
+const sizes = {
+  header: { width: 200, height: 72 },
+  hero: { width: 280, height: 100 },
+  footer: { width: 220, height: 80 },
+  inline: { width: 240, height: 86 },
+}
+const { width, height } = sizes[variant]
+---
+
+<img
+  class:list={['logo', variant]}
+  src={src}
+  alt={alt}
+  width={width}
+  height={height}
+  decoding="async"
+  loading={variant === 'hero' ? 'eager' : 'lazy'}
+/>
+
+<style>
+  .logo {
+    display: block;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+  .logo.header {
+    width: min(200px, 48vw);
+    max-height: 52px;
+  }
+
+  .logo.hero {
+    width: min(280px, 85vw);
+    max-height: 96px;
+    margin-bottom: 0.5rem;
+    background: #fff;
+    border-radius: 12px;
+    padding: 0.45rem 0.75rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  }
+
+  .logo.footer {
+    width: min(220px, 70vw);
+    max-height: 72px;
+    background: #fff;
+    border-radius: 10px;
+    padding: 0.4rem 0.65rem;
+  }
+
+  .logo.inline {
+    width: min(240px, 80vw);
+    max-height: 86px;
+  }
+</style>

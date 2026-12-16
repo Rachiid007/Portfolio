@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import { site } from '../../data/site'
+import { services } from '../../data/services'
+import { canonicalPath, pathFor } from '../../i18n/ui'
+
+const lang = 'nl'
+const title = `FAQ | ${site.name}`
+const description = 'Vragen over offertes, timing, regio en werken (loodgieterij, elektriciteit, klusjes).'
+const path = canonicalPath('nl', 'faq')
+
+const allFaq = services.flatMap((s) =>
+  s.faq[lang].map((item) => ({ service: s.title[lang], ...item })),
+)
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: allFaq.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+}
+---
+
+<BaseLayout {lang} {title} {description} {path}>
+  <section class="section">
+    <div class="container">
+      <h1>Veelgestelde vragen</h1>
+      <div class="faq">
+        {
+          allFaq.map((item) => (
+            <details class="card">
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+              <p class="meta">Dienst: {item.service}</p>
+            </details>
+          ))
+        }
+      </div>
+      <p><a class="btn btn-primary" href={pathFor(lang, 'contact')}>Andere vraag stellen</a></p>
+    </div>
+  </section>
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</BaseLayout>
+
+<style>
+  .faq details {
+    margin-bottom: 0.75rem;
+  }
+
+  .meta {
+    font-size: 0.85rem;
+    color: var(--color-muted);
+  }
+</style>

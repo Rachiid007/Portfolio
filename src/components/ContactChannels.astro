@@ -1,0 +1,111 @@
+---
+import { site } from '../data/site'
+import { ui } from '../i18n/ui'
+import type { Lang } from '../data/site'
+
+interface Props {
+  lang: Lang
+  large?: boolean
+}
+
+const { lang, large = false } = Astro.props
+
+const radius =
+  lang === 'fr' ? site.serviceRadiusFr : lang === 'nl' ? site.serviceRadiusNl : site.serviceRadiusEn
+---
+
+<div class:list={['channels', { large }]}>
+  <a class="channel card-phone" href={`tel:${site.phone}`}>
+    <span class="label">{ui.contact.phone[lang]}</span>
+    <span class="value">{site.phoneDisplay}</span>
+    <span class="hint">{ui.hero.ctaCall[lang]}</span>
+  </a>
+  <a class="channel card-wa" href={site.whatsappUrl} target="_blank" rel="noopener noreferrer">
+    <span class="label">WhatsApp</span>
+    <span class="value">{site.phoneDisplay}</span>
+    <span class="hint">{ui.hero.ctaWhatsapp[lang]}</span>
+  </a>
+  <a class="channel card-mail" href={`mailto:${site.email}`}>
+    <span class="label">{ui.contact.email[lang]}</span>
+    <span class="value">{site.email}</span>
+  </a>
+  <div class="channel card-area">
+    <span class="label">{ui.contact.area[lang]}</span>
+    <span class="value area">{radius}</span>
+  </div>
+</div>
+
+<style>
+  .channels {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .channels.large .value {
+    font-size: 1.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .channels {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .channel {
+    padding: 1.25rem;
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid var(--color-border);
+    background: #fff;
+    box-shadow: var(--shadow);
+    transition: transform 0.15s ease;
+  }
+
+  a.channel:hover {
+    transform: translateY(-2px);
+    color: inherit;
+  }
+
+  .label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-muted);
+  }
+
+  .value {
+    display: block;
+    font-weight: 800;
+    color: var(--color-navy);
+    margin: 0.35rem 0;
+  }
+
+  .hint {
+    font-size: 0.9rem;
+    color: var(--color-muted);
+  }
+
+  .card-phone {
+    border-left: 4px solid var(--color-gold);
+  }
+
+  .card-wa {
+    border-left: 4px solid #25d366;
+  }
+
+  .card-mail {
+    border-left: 4px solid var(--color-navy-light);
+  }
+
+  .card-area {
+    border-left: 4px solid var(--color-accent);
+  }
+
+  .area {
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+  }
+</style>

@@ -1,0 +1,53 @@
+---
+import { site } from '../data/site'
+import { ui } from '../i18n/ui'
+import type { Lang } from '../data/site'
+
+interface Props {
+  lang: Lang
+}
+
+const { lang } = Astro.props
+---
+
+<div class="sticky-call" aria-label={ui.hero.ctaCall[lang]}>
+  <a class="sticky-phone" href={`tel:${site.phone}`}>
+    <span class="icon" aria-hidden="true">📞</span>
+  {site.phoneDisplay}
+  </a>
+</div>
+
+<style>
+  .sticky-call {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 0.5rem;
+    background: var(--color-navy);
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  .sticky-phone {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: var(--color-gold);
+    color: var(--color-navy);
+    font-weight: 800;
+    font-size: 1.15rem;
+    padding: 0.75rem;
+    border-radius: 999px;
+    text-decoration: none;
+  }
+
+  @media (min-width: 768px) {
+    .sticky-call {
+      display: none;
+    }
+  }
+</style>

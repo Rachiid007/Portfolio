@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro'
+import { site, areaName } from '../../../data/site'
+import { services } from '../../../data/services'
+import { canonicalPath, pathFor } from '../../../i18n/ui'
+
+export function getStaticPaths() {
+  return site.serviceAreas.map((z) => ({ params: { slug: z.slug } }))
+}
+
+const lang = 'fr'
+const { slug } = Astro.params
+const label = areaName(slug ?? '', lang)
+
+if (!site.serviceAreas.find((z) => z.slug === slug)) {
+  return Astro.redirect(`${import.meta.env.BASE_URL}fr/zones/`)
+}
+
+const title = `${site.firstName} — services à ${label} | ${site.name}`
+const description = `Rachid (${site.legalName}) : plomberie, électricité et jobbing à ${label} et en Belgique. Devis gratuit.`
+const path = canonicalPath('fr', `zones/${slug}`)
+---
+
+<BaseLayout {lang} {title} {description} {path}>
+  <article class="section">
+    <div class="container">
+      <h1>Services à {label}</h1>
+      <p class="section-lead">
+        Basé à {site.city}, {site.firstName} se déplace à {label} pour dépannages et entretien. Un seul interlocuteur pour
+        plusieurs besoins à la maison.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href={`tel:${site.phone}`}>Appeler</a>
+        <a class="btn btn-outline" href={pathFor(lang, 'contact')}>Devis gratuit</a>
+      </div>
+      <h2>Prestations à {label}</h2>
+      <ul>
+        {
+          services.map((s) => (
+            <li>
+              <a href={pathFor(lang, `services/${s.slug}`)}>{s.title[lang]}</a> — {s.short[lang]}
+            </li>
+          ))
+        }
+      </ul>
+      <p><a href={pathFor(lang, 'zones')}>← Toutes les zones</a></p>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .hero-cta {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin: 1rem 0 2rem;
+  }
+</style>

@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import HomePage from '../../components/HomePage.astro'
+import { site } from '../../data/site'
+import { canonicalPath } from '../../i18n/ui'
+
+const lang = 'fr'
+const title = `Rachid Services | Plombier de confiance à Bruxelles — ${site.phoneDisplay}`
+const description =
+  'Rachid, votre plombier à Bruxelles : fuites, débouchage, sanitaires. Électricité & jobbing. Devis gratuit, 7j/7. +32 451 11 67 00.'
+const path = canonicalPath('fr')
+---
+
+<BaseLayout {lang} {title} {description} {path}>
+  <HomePage lang={lang} />
+</BaseLayout>

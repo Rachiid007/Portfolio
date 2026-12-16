@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import LegalNotice from '../../components/LegalNotice.astro'
+import { site } from '../../data/site'
+import { canonicalPath, ui } from '../../i18n/ui'
+
+const lang = 'en'
+const title = `${ui.legal.title[lang]} | ${site.name}`
+const description = `Legal notice for ${site.name} — ${site.legalName} (${site.firstName}).`
+const path = canonicalPath('en', 'mentions-legales')
+---
+
+<BaseLayout {lang} {title} {description} {path}>
+  <section class="section">
+    <div class="container">
+      <h1>{ui.legal.title[lang]}</h1>
+      <LegalNotice lang={lang} />
+    </div>
+  </section>
+</BaseLayout>

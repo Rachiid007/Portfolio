@@ -1,0 +1,77 @@
+---
+import { site } from '../data/site'
+import type { Lang } from '../data/site'
+
+interface Props {
+  lang: Lang
+}
+
+const { lang } = Astro.props
+
+const statusText = {
+  fr: 'Activité exercée en nom personnel dans le cadre de la création d’une société (« Rachid Services »). Numéro d’entreprise (BCE) et TVA à compléter dès l’immatriculation.',
+  nl: 'Activiteit in eigen naam in afwachting van oprichting van een vennootschap (« Rachid Services »). Ondernemingsnummer (KBO) en BTW na inschrijving invullen.',
+  en: 'Activity operated in personal name while setting up a company (« Rachid Services »). Company (BCE) and VAT numbers to be added once registered.',
+}
+---
+
+<article class="prose">
+  <p>
+    <strong>{site.legalName}</strong>
+    {
+      lang === 'en'
+        ? ` — known as `
+        : lang === 'nl'
+          ? ` — bekend als `
+          : ` — connu sous le prénom `
+    }
+    <strong>{site.firstName}</strong>
+  </p>
+  <p>{site.name}</p>
+  <p>
+    {lang === 'fr' ? 'E-mail' : lang === 'nl' ? 'E-mail' : 'Email'} :
+    <a href={`mailto:${site.email}`}>{site.email}</a>
+  </p>
+  <p>
+    {lang === 'fr' ? 'Téléphone' : lang === 'nl' ? 'Telefoon' : 'Phone'} : {site.phoneDisplay}
+  </p>
+  <p>
+    {lang === 'fr' ? 'Siège d’activité' : lang === 'nl' ? 'Activiteitszetel' : 'Base'} : {site.city}, {lang === 'en' ? 'Belgium' : 'Belgique'}
+  </p>
+
+  <h2>{lang === 'fr' ? 'Statut' : lang === 'nl' ? 'Status' : 'Status'}</h2>
+  <p>{statusText[lang]}</p>
+  {
+    site.legal.bceNumber && (
+      <p>
+        BCE / KBO : {site.legal.bceNumber}
+        {site.legal.vatNumber && ` — TVA / BTW : ${site.legal.vatNumber}`}
+      </p>
+    )
+  }
+  {
+    site.legal.professionalInsurance && (
+      <p>
+        {lang === 'fr' ? 'Assurance RC professionnelle' : lang === 'nl' ? 'BA beroepsaansprakelijkheid' : 'Professional liability insurance'} :
+        {site.legal.professionalInsurance}
+      </p>
+    )
+  }
+
+  <h2>{lang === 'fr' ? 'Responsable de publication' : lang === 'nl' ? 'Verantwoordelijke uitgever' : 'Publisher'}</h2>
+  <p>{site.legalName} ({site.firstName})</p>
+
+  <h2>{lang === 'fr' ? 'Hébergement' : lang === 'nl' ? 'Hosting' : 'Hosting'}</h2>
+  <p>GitHub Pages (GitHub, Inc.) — {lang === 'en' ? 'domain' : 'domaine'} : {site.recommendedDomain}</p>
+
+  <h2>{lang === 'fr' ? 'Données personnelles' : lang === 'nl' ? 'Persoonsgegevens' : 'Personal data'}</h2>
+  <p>
+    {
+      lang === 'fr'
+        ? 'Les données envoyées par e-mail ou téléphone sont utilisées uniquement pour répondre à votre demande de devis ou d’intervention.'
+        : lang === 'nl'
+          ? 'Gegevens via e-mail of telefoon worden enkel gebruikt om uw offerte- of interventieaanvraag te behandelen.'
+          : 'Data sent by email or phone is used only to handle your quote or job request.'
+    }
+  </p>
+</article>

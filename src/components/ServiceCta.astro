@@ -1,0 +1,30 @@
+---
+import { site } from '../data/site'
+import { pathFor, ui } from '../i18n/ui'
+import type { Lang } from '../data/site'
+
+interface Props {
+  lang: Lang
+}
+
+const { lang } = Astro.props
+---
+
+<div class="hero-cta">
+  <a class="btn btn-primary" href={`tel:${site.phone}`}>
+    {lang === 'fr' ? 'Appeler' : lang === 'nl' ? 'Bellen' : 'Call'} — {site.phoneDisplay}
+  </a>
+  <a class="btn btn-whatsapp" href={site.whatsappUrl} target="_blank" rel="noopener noreferrer">
+    {ui.hero.ctaWhatsapp[lang]}
+  </a>
+  <a class="btn btn-outline" href={pathFor(lang, 'contact')}>{ui.nav.contact[lang]}</a>
+</div>
+
+<style>
+  .hero-cta {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin: 1.5rem 0 2rem;
+  }
+</style>

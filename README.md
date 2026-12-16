@@ -17,6 +17,7 @@ npm run dev
 
 ## Contenu & design
 
+- **Mobile-first** : menu latéral &lt;768px, grilles et CTA adaptés — voir [src/styles/global.css](src/styles/global.css) et [src/components/Header.astro](src/components/Header.astro)
 - Textes et coordonnées : [src/data/site.ts](src/data/site.ts)
 - Carte visuelle accueil : [public/images/rachid-flyer.png](public/images/rachid-flyer.png)
 - Accueil confiance + téléphone : [src/components/HomePage.astro](src/components/HomePage.astro)

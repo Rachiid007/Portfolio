@@ -42,7 +42,7 @@ const radius =
   }
 
   .channels.large .value {
-    font-size: 1.5rem;
+    font-size: clamp(1.15rem, 5vw, 1.5rem);
   }
 
   @media (min-width: 640px) {
@@ -81,6 +81,8 @@ const radius =
     font-weight: 800;
     color: var(--color-navy);
     margin: 0.35rem 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
 
   .hint {

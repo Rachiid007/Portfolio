@@ -1,5 +1,14 @@
 # Agent notes — Rachid Services
 
+## Session 2026-12-16 (responsive mobile)
+
+- Header: menu tiroir (hamburger) &lt;768px — plus de nav empilée sur toute la largeur ; langues + téléphone dans le panneau ; barre d’appel masquée quand le menu est ouvert
+- **Bug corrigé** : `translateX(100%)` sur le tiroir élargissait la page (~724px sur iPhone 390px) → scroll horizontal et rendu « zoomé » ; fermeture via `clip-path` à la place
+- Vérif auto : `node scripts/check-mobile.mjs` (Playwright, viewport iPhone 13)
+- `global.css` : grilles mobile-first (`.grid-2/3/4`), gutters `clamp`, safe-area iOS, zones tactiles 44px, FAQ summary
+- Accueil / CTA services : boutons pleine largeur sur petit écran ; hero et highlights adaptés
+- `viewport-fit=cover` + `theme-color` dans `BaseLayout`
+
 ## Session 2026-10-20 (trust redesign)
 
 - Visual alignement carte de visite : navy / rouge / or, plomberie first, +100 avis, 7j/7, devis gratuit

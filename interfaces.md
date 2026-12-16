@@ -1,6 +1,6 @@
 # Interfaces — Rachid Services site
 
-Static marketing site for **Rachid Services** (`https://rachid-services.be`). No HTTP APIs.
+Static marketing site for **Rachid Services** (`https://rachid-services.be`). No HTTP APIs. Layout is mobile-first (drawer nav &lt;768px, sticky call bar on phones).
 
 ## Public routes
 

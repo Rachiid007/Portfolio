@@ -1,6 +1,7 @@
 ---
 import { site } from '../data/site'
 import Logo from './Logo.astro'
+import Icon from './Icon.astro'
 import { pathFor, ui } from '../i18n/ui'
 import type { Lang } from '../data/site'
 
@@ -10,9 +11,21 @@ interface Props {
 
 const { lang } = Astro.props
 const year = new Date().getFullYear()
+const callNow = { fr: 'Appeler maintenant', nl: 'Nu bellen', en: 'Call now' }[lang]
 ---
 
 <footer class="site-footer">
+  <div class="container footer-cta">
+    <div>
+      <p class="footer-cta-title">{callNow}</p>
+      <a class="footer-phone" href={`tel:${site.phone}`}>{site.phoneDisplay}</a>
+    </div>
+    <a class="btn btn-primary" href={`tel:${site.phone}`}>
+      <Icon name="phone" size={18} />
+      {callNow}
+    </a>
+  </div>
+
   <div class="container footer-grid">
     <div>
       <Logo variant="footer" />
@@ -20,13 +33,20 @@ const year = new Date().getFullYear()
         {lang === 'fr' ? site.taglineFr : lang === 'nl' ? site.taglineNl : site.taglineEn}
       </p>
     </div>
-    <div>
+    <div class="footer-contact">
       <p>
-        <a href={`mailto:${site.email}`}>{site.email}</a><br />
         <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a>
       </p>
+      <p>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
+      <p>
+        <a href={site.whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </p>
     </div>
-    <div>
+    <div class="footer-links">
+      <a href={pathFor(lang, 'contact')}>{ui.nav.contact[lang]}</a>
+      <a href={pathFor(lang, 'faq')}>{ui.nav.faq[lang]}</a>
       <a href={pathFor(lang, 'mentions-legales')}>{ui.footer.legal[lang]}</a>
     </div>
   </div>
@@ -37,36 +57,89 @@ const year = new Date().getFullYear()
 
 <style>
   .site-footer {
-    background: var(--color-text);
-    color: #e8f0ed;
+    background: var(--color-navy);
+    color: rgba(255, 255, 255, 0.88);
     margin-top: clamp(2rem, 6vw, 3rem);
-    padding: 2rem 0 calc(1.25rem + env(safe-area-inset-bottom, 0px));
+    padding: 0 0 calc(1.25rem + env(safe-area-inset-bottom, 0px));
+    border-top: 3px solid var(--color-accent);
+  }
+
+  .footer-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-cta-title {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  .footer-phone {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: clamp(1.35rem, 4vw, 1.65rem);
+    font-weight: 800;
+    color: var(--color-gold);
+    text-decoration: none;
+  }
+
+  .footer-phone:hover {
+    color: #fff;
   }
 
   .site-footer a {
-    color: #b8e0d4;
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+  }
+
+  .site-footer a:hover {
+    color: var(--color-gold);
   }
 
   .footer-grid {
     display: grid;
     gap: 1.5rem;
+    padding-bottom: 1.5rem;
   }
 
   @media (min-width: 768px) {
     .footer-grid {
-      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-columns: 1.4fr 1fr 0.8fr;
     }
   }
 
   .footer-tagline {
     margin: 0.75rem 0 0;
-    opacity: 0.9;
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.75);
+    max-width: 32ch;
+  }
+
+  .footer-contact p,
+  .footer-links {
+    margin: 0 0 0.5rem;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
   }
 
   .footer-bottom {
-    margin-top: 2rem;
     padding-top: 1rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
-    opacity: 0.85;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    opacity: 0.7;
+    font-size: 0.85rem;
   }
 </style>

@@ -33,7 +33,7 @@ const faqSchema = {
 ---
 
 <BaseLayout {lang} {title} {description} {path}>
-  <article class="section">
+  <article class="section section--white">
     <div class="container">
       <p class="breadcrumb">
         <a href={pathFor(lang)}>Home</a> / {service.title[lang]}
@@ -82,42 +82,3 @@ const faqSchema = {
   </article>
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 </BaseLayout>
-
-<style>
-  .breadcrumb {
-    color: var(--color-muted);
-  }
-
-  .faq details {
-    margin-bottom: 0.75rem;
-  }
-
-  .faq summary {
-    cursor: pointer;
-    font-weight: 600;
-  }
-
-  .prestations-intro {
-    color: var(--color-muted);
-    max-width: 62ch;
-    margin-bottom: 1rem;
-  }
-
-  .prestations-list {
-    columns: 1;
-    padding-left: 1.25rem;
-    line-height: 1.65;
-  }
-
-  @media (min-width: 768px) {
-    .prestations-list {
-      columns: 2;
-      column-gap: 2rem;
-    }
-  }
-
-  .prestations-list li {
-    break-inside: avoid;
-    margin-bottom: 0.4rem;
-  }
-</style>

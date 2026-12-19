@@ -3,6 +3,7 @@ import '../styles/global.css'
 import Header from '../components/Header.astro'
 import Footer from '../components/Footer.astro'
 import StickyCallBar from '../components/StickyCallBar.astro'
+import MaintenanceScreen from '../components/MaintenanceScreen.astro'
 import Seo from '../components/Seo.astro'
 import LocalBusinessSchema from '../components/LocalBusinessSchema.astro'
 import { htmlLang } from '../i18n/ui'
@@ -17,6 +18,23 @@ interface Props {
 }
 
 const { lang, title, description, path, noindex = false } = Astro.props
+
+const maintenance = site.maintenanceMode
+const maintenanceTitle =
+  lang === 'fr'
+    ? 'Maintenance | Rachid Services'
+    : lang === 'nl'
+      ? 'Onderhoud | Rachid Services'
+      : 'Maintenance | Rachid Services'
+const pageTitle = maintenance ? maintenanceTitle : title
+const pageDescription = maintenance
+  ? lang === 'fr'
+    ? 'Site temporairement indisponible. Urgence : appelez Rachid.'
+    : lang === 'nl'
+      ? 'Website tijdelijk niet beschikbaar. Spoed: bel Rachid.'
+      : 'Site temporarily unavailable. Emergency: call Rachid.'
+  : description
+const robotsNoindex = noindex || maintenance
 ---
 
 <!doctype html>
@@ -25,17 +43,34 @@ const { lang, title, description, path, noindex = false } = Astro.props
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0c1a3a" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    {maintenance && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" href={`${import.meta.env.BASE_URL}${site.logoPath.replace(/^\//, '')}`} type="image/png" />
     <link rel="apple-touch-icon" href={`${import.meta.env.BASE_URL}${site.logoPath.replace(/^\//, '')}`} />
-    <Seo lang={lang} title={title} description={description} path={path} {noindex} />
-    <LocalBusinessSchema lang={lang} />
+    <Seo lang={lang} title={pageTitle} description={pageDescription} path={path} noindex={robotsNoindex} />
+    {!maintenance && <LocalBusinessSchema lang={lang} />}
   </head>
   <body>
-    <Header lang={lang} />
-    <main>
-      <slot />
-    </main>
-    <Footer lang={lang} />
-    <StickyCallBar lang={lang} />
+    {
+      maintenance ? (
+        <main>
+          <MaintenanceScreen lang={lang} />
+        </main>
+      ) : (
+        <>
+          <Header lang={lang} />
+          <main>
+            <slot />
+          </main>
+          <Footer lang={lang} />
+          <StickyCallBar lang={lang} />
+        </>
+      )
+    }
   </body>
 </html>

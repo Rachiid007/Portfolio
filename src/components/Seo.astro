@@ -16,7 +16,7 @@ const { lang, title, description, path, type = 'website', noindex = false } = As
 const canonical = new URL(path, site.url).href
 const pathname = Astro.url.pathname
 const defaultPath = path.replace(`/${lang}/`, `/${site.defaultLang}/`)
-const ogImage = new URL(site.logoPath, site.url).href
+const ogImage = new URL(site.ogImagePath ?? site.logoPath, site.url).href
 ---
 
 <title>{title}</title>

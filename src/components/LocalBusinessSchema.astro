@@ -25,7 +25,10 @@ const schema = {
   founder: { '@type': 'Person', name: site.legalName, givenName: site.firstName },
   description: tagline,
   url: site.url,
-  image: new URL(site.logoPath, site.url).href,
+  image: [
+    new URL(site.ogImagePath ?? site.logoPath, site.url).href,
+    new URL(site.logoPath, site.url).href,
+  ],
   logo: new URL(site.logoPath, site.url).href,
   email: site.email,
   telephone: site.phoneDisplay,

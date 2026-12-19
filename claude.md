@@ -1,5 +1,26 @@
 # Agent notes — Rachid Services
 
+## Session 2026-12-19 (refonte design confiance)
+
+- Design system : `global.css` (Plus Jakarta Sans, cartes, hero, CTA, check-lists, zones pills) ; icônes SVG `Icon.astro` / `ServiceGlyph.astro` (fini les emojis sur l’accueil)
+- Accueil : hero navy sobre + portrait Rachid + pastilles confiance ; barre mobile **Appeler | WhatsApp**
+- Header barre or/rouge ; footer navy avec bandeau appel ; pages intérieures `section--white`
+- Polices chargées dans `BaseLayout.astro`
+
+## Session 2026-12-19 (confiance & SEO accueil)
+
+- Accueil : H1/sous-titre couvrent plomberie + électricité + homme à tout faire ; section « Comment ça se passe ? » (3 étapes) ; bandeau « Vous hésitez à appeler ? » (WhatsApp + tel) à la place du CTA dupliqué
+- Fix affichage avis : `trust.reviewCount` numérique → « 100+ avis » (plus « +100+ »)
+- Lien « Voir les avis Google » si `site.googleBusinessUrl` est renseigné
+- Meta titres/descriptions FR/NL/EN élargis ; `ogImagePath` = carte (`rachid-flyer.png`) pour partages
+- Guide hors code : [docs/REFERENCEMENT-CLIENT.md](docs/REFERENCEMENT-CLIENT.md)
+- Déployer : vérifier `maintenanceMode: false` puis push `main`
+
+## Session 2026-12-17 (maintenance)
+
+- `site.maintenanceMode` dans `site.ts` — si `true`, `BaseLayout` affiche `MaintenanceScreen` (plus de header/footer), `noindex`
+- Réactiver le site : `maintenanceMode: false` puis déployer sur `main`
+
 ## Session 2026-12-16 (responsive mobile)
 
 - Header: menu tiroir (hamburger) &lt;768px — plus de nav empilée sur toute la largeur ; langues + téléphone dans le panneau ; barre d’appel masquée quand le menu est ouvert

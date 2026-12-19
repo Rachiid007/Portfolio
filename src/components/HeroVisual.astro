@@ -11,64 +11,97 @@ const imgBase = import.meta.env.BASE_URL
 
 const caption =
   lang === 'fr'
-    ? 'Aussi : électricité (RGIE) & jobbing'
+    ? 'Rachid — artisan à votre écoute'
     : lang === 'nl'
-      ? 'Ook: elektriciteit (AREI) & klusjes'
-      : 'Also: electrical (RGIE) & handyman'
+      ? 'Rachid — vakman die luistert'
+      : 'Rachid — tradesman you can talk to'
 ---
 
-<aside class="hero-visual-card">
-  <figure class="flyer-frame">
+<aside class="hero-visual">
+  <figure class="portrait-frame">
     <img
-      class="flyer"
+      class="portrait"
       src={`${imgBase}images/rachid-flyer.png`}
-      alt={`${site.firstName} — carte ${site.name}, plombier à ${site.city}`}
+      alt={`${site.firstName}, ${site.name} — plomberie, électricité et petits travaux à ${site.city}`}
       width="1122"
       height="1402"
       loading="eager"
       decoding="async"
     />
   </figure>
-  <p class="caption">{caption}</p>
+  <div class="hero-visual-caption">
+    <p class="caption-name">{site.firstName}</p>
+    <p class="caption-text">{caption}</p>
+    <p class="caption-services">
+      {
+        lang === 'fr'
+          ? 'Plomberie · Électricité · Jobbing'
+          : lang === 'nl'
+            ? 'Loodgieterij · Elektriciteit · Klusjes'
+            : 'Plumbing · Electrical · Handyman'
+      }
+    </p>
+  </div>
 </aside>
 
 <style>
-  .hero-visual-card {
+  .hero-visual {
     width: 100%;
-    max-width: min(340px, 88vw);
+    max-width: min(320px, 82vw);
     margin-inline: auto;
   }
 
   @media (min-width: 900px) {
-    .hero-visual-card {
-      max-width: 380px;
+    .hero-visual {
+      max-width: 340px;
       margin-inline: 0;
       margin-left: auto;
     }
   }
 
-  .flyer-frame {
+  .portrait-frame {
     margin: 0;
-    border-radius: 16px;
+    border-radius: var(--radius-lg);
     overflow: hidden;
-    border: 3px solid var(--color-gold);
-    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.35);
     background: #fff;
+    box-shadow: var(--shadow-lg);
     line-height: 0;
   }
 
-  .flyer {
+  .portrait {
     display: block;
     width: 100%;
     height: auto;
-    object-fit: contain;
+    object-fit: cover;
   }
 
-  .caption {
-    margin: 0.85rem 0 0;
-    font-weight: 600;
-    color: rgba(255, 255, 255, 0.92);
+  .hero-visual-caption {
+    margin-top: 1rem;
     text-align: center;
+    padding: 0.85rem 1rem;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius);
+  }
+
+  .caption-name {
+    margin: 0;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--color-gold);
+  }
+
+  .caption-text {
+    margin: 0.25rem 0 0;
     font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.85);
+  }
+
+  .caption-services {
+    margin: 0.35rem 0 0;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: rgba(255, 255, 255, 0.65);
   }
 </style>

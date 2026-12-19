@@ -53,13 +53,15 @@ const radius =
 
   .channel {
     padding: 1.25rem;
-    border-radius: var(--radius);
+    border-radius: var(--radius-lg);
     text-decoration: none;
     color: inherit;
     border: 1px solid var(--color-border);
-    background: #fff;
-    box-shadow: var(--shadow);
-    transition: transform 0.15s ease;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-sm);
+    transition:
+      transform 0.15s ease,
+      box-shadow 0.15s ease;
   }
 
   a.channel:hover {

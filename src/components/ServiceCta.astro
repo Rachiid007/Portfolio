@@ -1,6 +1,7 @@
 ---
 import { site } from '../data/site'
 import { pathFor, ui } from '../i18n/ui'
+import Icon from './Icon.astro'
 import type { Lang } from '../data/site'
 
 interface Props {
@@ -11,15 +12,17 @@ const { lang } = Astro.props
 ---
 
 <div class="hero-cta">
-  <a class="btn btn-primary btn-block-mobile" href={`tel:${site.phone}`}>
+  <a class="btn btn-primary btn-lg btn-block-mobile" href={`tel:${site.phone}`}>
+    <Icon name="phone" size={20} />
     {lang === 'fr' ? 'Appeler' : lang === 'nl' ? 'Bellen' : 'Call'} — {site.phoneDisplay}
   </a>
   <a
-    class="btn btn-whatsapp btn-block-mobile"
+    class="btn btn-whatsapp btn-lg btn-block-mobile"
     href={site.whatsappUrl}
     target="_blank"
     rel="noopener noreferrer"
   >
+    <Icon name="whatsapp" size={20} />
     {ui.hero.ctaWhatsapp[lang]}
   </a>
   <a class="btn btn-outline btn-block-mobile" href={pathFor(lang, 'contact')}>{ui.nav.contact[lang]}</a>
@@ -31,6 +34,10 @@ const { lang } = Astro.props
     flex-direction: column;
     gap: 0.65rem;
     margin: 1.25rem 0 1.75rem;
+    padding: 1.25rem;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
   }
 
   @media (min-width: 640px) {

@@ -1,6 +1,7 @@
 ---
 import { site } from '../data/site'
 import { ui } from '../i18n/ui'
+import Icon from './Icon.astro'
 import type { Lang } from '../data/site'
 
 interface Props {
@@ -8,18 +9,29 @@ interface Props {
 }
 
 const { lang } = Astro.props
+const callShort = { fr: 'Appeler', nl: 'Bellen', en: 'Call' }[lang]
 ---
 
-<div class="sticky-call" aria-label={ui.hero.ctaCall[lang]}>
-  <a class="sticky-phone" href={`tel:${site.phone}`}>
-    <span class="icon" aria-hidden="true">📞</span>
-  {site.phoneDisplay}
+<div class="sticky-call" role="region" aria-label={ui.hero.ctaCall[lang]}>
+  <a class="sticky-btn sticky-btn--phone" href={`tel:${site.phone}`}>
+    <Icon name="phone" size={20} />
+    <span>{callShort}</span>
+  </a>
+  <a
+    class="sticky-btn sticky-btn--wa"
+    href={site.whatsappUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <Icon name="whatsapp" size={20} />
+    <span>WhatsApp</span>
   </a>
 </div>
 
 <style>
   .sticky-call {
     display: flex;
+    gap: 0.5rem;
     position: fixed;
     bottom: 0;
     left: 0;
@@ -30,23 +42,33 @@ const { lang } = Astro.props
     z-index: 40;
     padding: 0.5rem;
     padding-bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
-    background: var(--color-navy);
-    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.2);
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    box-shadow: 0 -8px 24px rgba(12, 26, 58, 0.12);
   }
 
-  .sticky-phone {
+  .sticky-btn {
     flex: 1;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
+    gap: 0.45rem;
+    font-weight: 800;
+    font-size: 1rem;
+    padding: 0.75rem 0.5rem;
+    min-height: var(--touch-min);
+    border-radius: var(--radius);
+    text-decoration: none;
+  }
+
+  .sticky-btn--phone {
     background: var(--color-gold);
     color: var(--color-navy);
-    font-weight: 800;
-    font-size: 1.15rem;
-    padding: 0.75rem;
-    border-radius: 999px;
-    text-decoration: none;
+  }
+
+  .sticky-btn--wa {
+    background: #128c43;
+    color: #fff;
   }
 
   @media (min-width: 768px) {

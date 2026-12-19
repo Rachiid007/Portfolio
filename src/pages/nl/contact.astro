@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import ContactChannels from '../../components/ContactChannels.astro'
+import Icon from '../../components/Icon.astro'
 import { site } from '../../data/site'
 import { canonicalPath, ui } from '../../i18n/ui'
 
@@ -11,21 +12,17 @@ const path = canonicalPath('nl', 'contact')
 ---
 
 <BaseLayout {lang} {title} {description} {path}>
-  <section class="section">
+  <section class="section section--white">
     <div class="container">
       <h1>{ui.contact.title[lang]}</h1>
       <p class="section-lead">{ui.contact.lead[lang]}</p>
       <ContactChannels lang={lang} large />
-      <p class="center-cta">
-        <a class="btn btn-primary" href={`tel:${site.phone}`}>📞 {ui.hero.ctaCall[lang]}</a>
+      <p class="text-center" style="margin-top: 2rem">
+        <a class="btn btn-primary btn-lg" href={`tel:${site.phone}`}>
+          <Icon name="phone" size={20} />
+          {ui.hero.ctaCall[lang]}
+        </a>
       </p>
     </div>
   </section>
 </BaseLayout>
-
-<style>
-  .center-cta {
-    margin-top: 2rem;
-    text-align: center;
-  }
-</style>

@@ -12,14 +12,14 @@ export const ui = {
     ctaCall: { fr: 'Appelez-moi maintenant', nl: 'Bel mij nu', en: 'Call me now' },
     ctaWhatsapp: { fr: 'WhatsApp', nl: 'WhatsApp', en: 'WhatsApp' },
     problemBanner: {
-      fr: 'Un problème de plomberie ?',
-      nl: 'Een loodgietersprobleem?',
-      en: 'Plumbing problem?',
+      fr: 'Une urgence ou un travail à faire chez vous ?',
+      nl: 'Spoed of een klus thuis?',
+      en: 'Emergency or a job at home?',
     },
     responseBanner: {
-      fr: 'J’interviens rapidement !',
-      nl: 'Ik kom snel langs!',
-      en: 'I respond fast!',
+      fr: 'Expliquez-moi par téléphone ou WhatsApp — je vous dis tout de suite si je peux vous aider.',
+      nl: 'Leg het uit via telefoon of WhatsApp — ik zeg meteen of ik kan helpen.',
+      en: 'Tell me by phone or WhatsApp — I’ll say right away if I can help.',
     },
     trust: {
       fr: 'Devis gratuit · 7j/7 & urgence · +100 avis clients',
@@ -62,6 +62,70 @@ export const ui = {
       fr: 'Voir les zones',
       nl: 'Alle regio’s',
       en: 'View areas',
+    },
+    howTitle: {
+      fr: 'Comment ça se passe ?',
+      nl: 'Hoe werkt het?',
+      en: 'How it works',
+    },
+    howSteps: {
+      fr: [
+        {
+          title: 'Vous appelez ou WhatsApp',
+          body: 'Décrivez le problème (fuite, panne, montage…). Pas de formulaire compliqué.',
+        },
+        {
+          title: 'Devis gratuit & créneau',
+          body: 'Je vous annonce le prix ou la fourchette avant de me déplacer. Urgences 7j/7.',
+        },
+        {
+          title: 'Intervention soignée',
+          body: 'Travaux aux normes belges (sanitaire, RGIE). Vous savez à qui vous parlez : Rachid.',
+        },
+      ],
+      nl: [
+        {
+          title: 'U belt of WhatsApp',
+          body: 'Beschrijf het probleem (lek, storing, montage…). Geen lastig formulier.',
+        },
+        {
+          title: 'Gratis offerte & afspraak',
+          body: 'Ik geef de prijs of bandbreedte voor vertrek. Spoed 7/7.',
+        },
+        {
+          title: 'Netjes uitgevoerd',
+          body: 'Volgens Belgische normen (sanitair, AREI). U praat rechtstreeks met Rachid.',
+        },
+      ],
+      en: [
+        {
+          title: 'Call or WhatsApp',
+          body: 'Describe the issue (leak, fault, assembly…). No complicated form.',
+        },
+        {
+          title: 'Free quote & slot',
+          body: 'I tell you the price or range before I travel. Emergencies 7 days a week.',
+        },
+        {
+          title: 'Work done properly',
+          body: 'Belgian standards (plumbing, RGIE). You always deal with Rachid.',
+        },
+      ],
+    },
+    reassuranceTitle: {
+      fr: 'Vous hésitez à appeler ?',
+      nl: 'Twijfelt u om te bellen?',
+      en: 'Hesitant to call?',
+    },
+    reassuranceBody: {
+      fr: 'Petite fuite ou gros chantier : pas de jugement. Pas d’engagement tant que vous n’avez pas validé le devis. Une question ? Un simple message WhatsApp suffit.',
+      nl: 'Klein lek of grote klus: geen oordeel. Geen verplichting tot u de offerte goedkeurt. Vraag? Een WhatsApp-bericht volstaat.',
+      en: 'Small leak or big job: no judgement. No commitment until you accept the quote. A question? A quick WhatsApp is enough.',
+    },
+    reviewsCta: {
+      fr: 'Voir les avis Google',
+      nl: 'Google-recensies bekijken',
+      en: 'See Google reviews',
     },
   },
   contact: {

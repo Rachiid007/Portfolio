@@ -2,20 +2,28 @@
  * Business configuration — single source of truth.
  */
 export const site = {
+  /** true = toutes les pages affichent l’écran de maintenance (déployer sur main pour activer en prod) */
+  maintenanceMode: false,
+
   name: 'Rachid Services',
   firstName: 'Rachid',
   legalName: 'Rachid',
 
-  taglineFr: 'Votre plombier de confiance à Bruxelles',
-  taglineNl: 'Uw betrouwbare loodgieter in Brussel',
-  taglineEn: 'Your trusted plumber in Brussels',
+  taglineFr: 'Plomberie, électricité & homme à tout faire à Bruxelles',
+  taglineNl: 'Loodgieterij, elektriciteit & klusjes in Brussel',
+  taglineEn: 'Plumbing, electrical & handyman work in Brussels',
 
-  subtaglineFr: 'Je me déplace aussi dans toute la Belgique — appelez-moi.',
-  subtaglineNl: 'Ik rijd ook door heel België — bel me gerust.',
-  subtaglineEn: 'I also travel anywhere in Belgium — call me.',
+  subtaglineFr:
+    'Un seul interlocuteur — Rachid. Devis gratuit, prix clairs avant de commencer. Bruxelles et toute la Belgique.',
+  subtaglineNl:
+    'Eén aanspreekpunt — Rachid. Gratis offerte, duidelijke prijs vooraf. Brussel en heel België.',
+  subtaglineEn:
+    'One person to call — Rachid. Free quote, clear price before work starts. Brussels and all Belgium.',
 
   url: 'https://rachid-services.be',
   logoPath: '/images/rachid-services-logo.png',
+  /** Partage réseaux / Google (visage + services sur la carte) */
+  ogImagePath: '/images/rachid-flyer.png',
 
   email: 'contact@rachid-services.be',
   phone: '+32451116700',
@@ -30,7 +38,8 @@ export const site = {
   serviceRadiusEn: 'Brussels & nearby (up to ~50 km) — all Belgium on request',
 
   trust: {
-    reviewCount: '100+',
+    /** Affiché comme « 100+ avis » — ne pas préfixer avec « + » dans le template */
+    reviewCount: 100,
     stars: 5,
     freeQuote: true,
     emergency7: true,
